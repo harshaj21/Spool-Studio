@@ -1,0 +1,15 @@
+{
+  "name": "spool-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node local-server.mjs",
+    "dev": "node local-server.mjs",
+    "test": "node --test scripts/archive.test.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

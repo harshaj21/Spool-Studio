@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta
+      name="description"
+      content="Turn multilingual speech into editable transcripts in a vintage recording studio."
+    />
+    <title>Spool Studio · Live transcription</title>
+    <link rel="icon" href="/studio/mark.svg" />
+    <link rel="stylesheet" href="/fonts/faces.css" />
+    <link rel="stylesheet" href="/studio/style.css" />
+    <script type="module" src="/studio/studio.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebrand"><a class="brand" href="#studio"><img src="/studio/mark.svg" alt=""/><span>Spool Studio</span></a><button id="collapse" class="iconbutton" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button></div>
+      <div class="workspace"><span class="kicker">Personal workspace</span><small>Private browser archive</small></div>
+      <span class="side-label">Workspace</span>
+      <nav aria-label="Main navigation"><a class="active" href="#studio" title="Studio"><i data-icon="sliders"></i><span>Studio</span></a><a href="#archive" title="Transcript archive"><i data-icon="archive"></i><span>Transcript library</span><b id="library-count">0</b></a></nav>
+      <button class="smallbutton new-take" id="new" title="New transcript"><span class="plus">+</span><span>New transcript</span></button>
+      <div class="sidebottom"><button class="smallbutton theme-button" id="theme" aria-label="Switch colour theme">◐ <span>Dark mode</span></button><div class="workspace engine"><span class="kicker" id="engine-name">Gemini Live</span><small id="engine-note">Cloud speech recognition</small></div><button class="guide-link" id="guide" title="Studio guide"><i data-icon="book"></i><span>Studio guide</span></button><span class="side-label edition">SPOOL STUDIO / 1.1</span></div>
+    </aside>
+    <main class="wrap" id="studio">
+      <section id="studio-view">
+      <section class="hero">
+        <div class="intro">
+          <div class="eyebrow">Multilingual speech to text</div>
+          <h1>Transcription <em>studio.</em></h1>
+          <p>
+            Turn speech into an editable transcript as you talk.<br />
+            Speak in any supported language, or try mixed-language speech.
+          </p>
+        </div>
+        <figure>
+          <div class="grid-paper"></div>
+          <span class="cross" aria-hidden="true">+</span
+          ><img
+            id="deck"
+            src="/studio/recorder.webp"
+            width="744"
+            height="680"
+            fetchpriority="high"
+            alt="A walnut reel-to-reel recorder with two silver reels and twin analog meters"
+          />
+          <figcaption>Tape transport</figcaption>
+          <button
+            hidden
+            id="motion"
+            aria-label="Play reel animation"
+            title="Play reel animation"
+          >
+            <i data-icon="play"></i>
+          </button>
+        </figure>
+      </section>
+      <div class="panels">
+        <section class="panel">
+          <div class="panelhead">
+            <div>
+              <span class="kicker">Input channel</span>
+              <h2>Recorder</h2>
+            </div>
+            <span class="state" id="state"><b></b><span>Standby</span></span>
+          </div>
+          <div class="monitor">
+            <div class="meter-row">
+              <span>Signal monitor</span><time id="timer">00:00</time>
+            </div>
+            <div class="scope">
+              <canvas id="wave" aria-label="Audio input level"></canvas
+              ><small>0<br />−12<br />−24</small>
+            </div>
+            <div class="monitorfoot"><span>Mono</span><span>16 kHz</span></div>
+          </div>
+          <div class="controls">
+            <label class="recognition-label" for="language">Recognition language</label>
+            <label class="select"
+              ><i data-icon="globe"></i
+              ><select id="language" aria-label="Recognition language">
+                <option value="auto">Auto-detect</option></select
+              ><i data-icon="down"></i
+            ></label>
+            <button class="primary" id="record">
+              <i data-icon="mic"></i><span>Start recording</span></button>
+          </div>
+          <div class="panelfoot">
+            <button class="textbtn" id="upload"><i data-icon="download"></i>Upload audio</button><input id="audio-file" type="file" accept="audio/*,video/webm,.m4a" hidden/><button class="textbtn" id="sample">
+              <i data-icon="play"></i>Play sample</button
+            ><span id="progress" role="status">Gemini Live</span>
+          </div>
+        </section>
+        <section class="panel writer">
+          <div class="panelhead">
+            <div>
+              <span class="kicker">Text output</span>
+              <h2>Live transcript</h2>
+            </div>
+            <span class="papericon"><i data-icon="file"></i></span>
+          </div>
+          <label class="title-field">Transcript title<input id="draft-title" maxlength="120" placeholder="Untitled transcript"/></label>
+          <div class="writing">
+            <textarea
+              id="draft"
+              aria-label="Editable live transcript"
+              maxlength="60000"
+              placeholder="Your words will appear here…"
+            ></textarea>
+          </div>
+          <div class="wordcount">
+            <span id="count">0 words</span><span id="characters">0 characters</span><span id="draft-state">Ready for input</span>
+          </div>
+          <div class="panelfoot">
+            <div class="exports"><button id="copy" class="textbtn" disabled>
+              <i data-icon="copy"></i>Copy</button><button id="txt" class="textbtn" disabled><i data-icon="download"></i>TXT</button><button id="pdf" class="textbtn" disabled><i data-icon="file"></i>PDF</button></div><button id="save" class="smallbutton" disabled>
+              <i data-icon="save"></i>Save transcript
+            </button>
+          </div>
+        </section>
+      </div>
+      </section>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <section id="archive" hidden><div class="intro compact-intro"><div class="eyebrow">Your saved recordings</div><h1>Transcript <em>library.</em></h1><p>Find, edit, export and manage your saved takes.</p></div>
+        <div class="archivehead">
+          <div>
+            <span class="kicker">Tape library</span>
+            <h2>Transcript archive</h2>
+          </div>
+          <label class="search"
+            ><i data-icon="search"></i
+            ><input
+              type="search"
+              id="query"
+              aria-label="Search transcripts"
+              placeholder="Search transcripts"
+          /></label>
+        </div>
+        <div id="entries" aria-live="polite">Opening your archive…</div>
+      </section>
+    </main>
+    <footer class="saas-footer">
+      <div class="wrap">
+        <div class="footer-brand"><span><i data-icon="wave"></i> Spool Studio</span><small>© <span id="footer-year">2026</span> Spool Studio. All rights reserved.</small></div>
+        <div class="footer-links"><button id="about-link">About</button><button id="privacy-link">Privacy</button><button id="help-link">Help</button></div>
+      </div>
+    </footer>
+    <article id="print-sheet" hidden></article>
+    <dialog id="modal">
+      <div class="sheet">
+        <div class="dialoghead">
+          <h2 id="dialog-title"></h2>
+          <button id="close" aria-label="Close dialog">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div id="dialog-body"></div>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions" id="actions"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "models/whisper-tiny/onnx/encoder_model_quantized.onnx": {
+    "bytes": 10124910,
+    "sha256": "fd9d995b9dcb0520f0dbf6cf68651af639fc385f594d9d876e69ca2802dc438e",
+    "parts": [
+      "encoder_model_quantized.onnx.00",
+      "encoder_model_quantized.onnx.01"
+    ]
+  },
+  "models/whisper-tiny/onnx/decoder_model_merged_quantized.onnx": {
+    "bytes": 30727765,
+    "sha256": "6c0c125986b007d2e3734bec84c18bda0152071b90b87fadac6d7764499927a0",
+    "parts": [
+      "decoder_model_merged_quantized.onnx.00",
+      "decoder_model_merged_quantized.onnx.01",
+      "decoder_model_merged_quantized.onnx.02",
+      "decoder_model_merged_quantized.onnx.03",
+      "decoder_model_merged_quantized.onnx.04"
+    ]
+  },
+  "runtime/ort-wasm-simd.wasm": {
+    "bytes": 10014674,
+    "sha256": "9bd07bababc65f53d061f457233eeae501be7ceb8a2adb9eef52d87fe776d865",
+    "parts": [
+      "ort-wasm-simd.wasm.00",
+      "ort-wasm-simd.wasm.01"
+    ]
+  }
+}

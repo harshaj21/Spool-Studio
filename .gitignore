@@ -1,0 +1,23 @@
+# Private credentials
+.env
+.env.*
+.env*
+
+# Local database
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Dependencies and generated files
+node_modules/
+__pycache__/
+.venv/
+dist/
+*.zip
+
+# Logs
+*.log
+
+# Original hosting configuration
+.openai/
