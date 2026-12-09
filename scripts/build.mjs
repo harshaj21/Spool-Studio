@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { cp, mkdir, writeFile, rm } from "node:fs/promises";
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist/server", { recursive: true });
 await cp("public", "dist/client", { recursive: true });
@@ -6,8 +6,12 @@ await cp("src/archive.js", "dist/server/archive.js");
 await cp("src/gemini-token.js", "dist/server/gemini-token.js");
 await rm("dist/client/spool-studio-source.zip", {force:true});
 await cp("src/worker.js", "dist/server/index.js");
-await cp(".openai", "dist/.openai", { recursive: true });
-await cp("drizzle", "dist/.openai/drizzle", { recursive: true });
+try {
+  await cp(".openai", "dist/.openai", { recursive: true });
+  await cp("drizzle", "dist/.openai/drizzle", { recursive: true });
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 const config = {
   name: "spool-studio",
   main: "index.js",
