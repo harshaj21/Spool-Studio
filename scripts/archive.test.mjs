@@ -59,3 +59,51 @@ test("a private archive supports CRUD, retries, Unicode, restart and stale-edit 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("archive rejects invalid records without storing them", async () => {
+  const db = openLocalDb(":memory:");
+  const url = "https://studio.test/api/transcripts";
+
+  try {
+    const session = await archive(new Request(url), db);
+    const cookie = session.headers.get("Set-Cookie").split(";")[0];
+
+    const valid = {
+      id: crypto.randomUUID(),
+      title: "Validation test",
+      body: "Hello",
+      language: "auto",
+      duration: 4,
+    };
+
+    for (const invalid of [
+      { id: "invalid-id" },
+      { title: " " },
+      { title: "a".repeat(121) },
+      { body: "" },
+      { language: "invalid-language" },
+      { duration: -1 },
+      { duration: 1.5 },
+    ]) {
+      const response = await archive(new Request(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: cookie,
+        },
+        body: JSON.stringify({ ...valid, ...invalid }),
+      }), db);
+
+      assert.equal(response.status, 400, JSON.stringify(invalid));
+    }
+
+    const response = await archive(new Request(url, {
+      headers: { Cookie: cookie },
+    }), db);
+
+    assert.deepEqual(await response.json(), []);
+
+  } finally {
+    db.close();
+  }
+});
